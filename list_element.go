@@ -23,25 +23,21 @@ type ListElement[Key comparable, Value any] struct {
 
 // Value returns the value of the list item.
 func (e *ListElement[Key, Value]) Value() Value {
-	return *e.value.Load()
+	_ = "STUB: not implemented"
+	return *
+
+	// Next returns the item on the right.
+	new(Value)
 }
 
-// Next returns the item on the right.
 func (e *ListElement[Key, Value]) Next() *ListElement[Key, Value] {
-	for next := e.next.Load(); next != nil; {
-		// if the next item is not deleted, return it
-		if next.deleted.Load() == 0 {
-			return next
-		}
-
-		// point current elements next to the following item
-		// after the deleted one until a non deleted or list end is found
-		following := next.Next()
-		if e.next.CompareAndSwap(next, following) {
-			next = following
-		} else {
-			next = next.Next()
-		}
-	}
-	return nil // end of the list reached
+	_ = "STUB: not implemented"
+	return nil
 }
+
+// if the next item is not deleted, return it
+
+// point current elements next to the following item
+// after the deleted one until a non deleted or list end is found
+
+// end of the list reached

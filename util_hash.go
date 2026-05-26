@@ -2,7 +2,6 @@ package hashmap
 
 import (
 	"encoding/binary"
-	"fmt"
 	"math/bits"
 	"reflect"
 	"unsafe"
@@ -46,43 +45,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 // setDefaultHasher sets the default hasher depending on the key type.
 // Inlines hashing as anonymous functions for performance improvements, other options like
 // returning an anonymous functions from another function turned out to not be as performant.
-func (m *Map[Key, Value]) setDefaultHasher() {
-	var key Key
-	kind := reflect.ValueOf(&key).Elem().Type().Kind()
-
-	switch kind {
-	case reflect.Int, reflect.Uint, reflect.Uintptr:
-		switch intSizeBytes {
-		case 2:
-			m.hasher = *(*func(Key) uintptr)(unsafe.Pointer(&xxHashWord))
-		case 4:
-			m.hasher = *(*func(Key) uintptr)(unsafe.Pointer(&xxHashDword))
-		case 8:
-			m.hasher = *(*func(Key) uintptr)(unsafe.Pointer(&xxHashQword))
-
-		default:
-			panic(fmt.Errorf("unsupported integer byte size %d", intSizeBytes))
-		}
-
-	case reflect.Int8, reflect.Uint8:
-		m.hasher = *(*func(Key) uintptr)(unsafe.Pointer(&xxHashByte))
-	case reflect.Int16, reflect.Uint16:
-		m.hasher = *(*func(Key) uintptr)(unsafe.Pointer(&xxHashWord))
-	case reflect.Int32, reflect.Uint32:
-		m.hasher = *(*func(Key) uintptr)(unsafe.Pointer(&xxHashDword))
-	case reflect.Int64, reflect.Uint64:
-		m.hasher = *(*func(Key) uintptr)(unsafe.Pointer(&xxHashQword))
-	case reflect.Float32:
-		m.hasher = *(*func(Key) uintptr)(unsafe.Pointer(&xxHashFloat32))
-	case reflect.Float64:
-		m.hasher = *(*func(Key) uintptr)(unsafe.Pointer(&xxHashFloat64))
-	case reflect.String:
-		m.hasher = *(*func(Key) uintptr)(unsafe.Pointer(&xxHashString))
-
-	default:
-		panic(fmt.Errorf("unsupported key type %T of kind %v", key, kind))
-	}
-}
+func (m *Map[Key, Value]) setDefaultHasher() { _ = "STUB: not implemented"; return }
 
 // Specialized xxhash hash functions, optimized for the bit size of the key where available,
 // for all supported types beside string.
@@ -234,25 +197,15 @@ var xxHashString = func(key string) uintptr {
 	return uintptr(h)
 }
 
-func round(acc, input uint64) uint64 {
-	acc += input * prime2
-	acc = rol31(acc)
-	acc *= prime1
-	return acc
-}
+func round(acc, input uint64) uint64 { _ = "STUB: not implemented"; return 0 }
 
-func mergeRound(acc, val uint64) uint64 {
-	val = round(0, val)
-	acc ^= val
-	acc = acc*prime1 + prime4
-	return acc
-}
+func mergeRound(acc, val uint64) uint64 { _ = "STUB: not implemented"; return 0 }
 
-func rol1(x uint64) uint64  { return bits.RotateLeft64(x, 1) }
-func rol7(x uint64) uint64  { return bits.RotateLeft64(x, 7) }
-func rol11(x uint64) uint64 { return bits.RotateLeft64(x, 11) }
-func rol12(x uint64) uint64 { return bits.RotateLeft64(x, 12) }
-func rol18(x uint64) uint64 { return bits.RotateLeft64(x, 18) }
-func rol23(x uint64) uint64 { return bits.RotateLeft64(x, 23) }
-func rol27(x uint64) uint64 { return bits.RotateLeft64(x, 27) }
-func rol31(x uint64) uint64 { return bits.RotateLeft64(x, 31) }
+func rol1(x uint64) uint64  { _ = "STUB: not implemented"; return 0 }
+func rol7(x uint64) uint64  { _ = "STUB: not implemented"; return 0 }
+func rol11(x uint64) uint64 { _ = "STUB: not implemented"; return 0 }
+func rol12(x uint64) uint64 { _ = "STUB: not implemented"; return 0 }
+func rol18(x uint64) uint64 { _ = "STUB: not implemented"; return 0 }
+func rol23(x uint64) uint64 { _ = "STUB: not implemented"; return 0 }
+func rol27(x uint64) uint64 { _ = "STUB: not implemented"; return 0 }
+func rol31(x uint64) uint64 { _ = "STUB: not implemented"; return 0 }
